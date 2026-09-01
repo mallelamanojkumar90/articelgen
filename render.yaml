@@ -8,8 +8,14 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.0
-      - key: OPENAI_API_KEY
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
         sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: LLM_MAX_TOKENS
+        value: "1024"
       - key: FLASK_ENV
         value: production
     healthCheckPath: /

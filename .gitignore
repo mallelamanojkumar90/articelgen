@@ -101,6 +101,7 @@ Desktop.ini
 *.db
 *.sqlite
 *.sqlite3
+.crewai/
 chroma_db/
 .chroma/
 
@@ -109,7 +110,7 @@ chroma_db/
 logs/
 
 # Generated articles (optional - remove if you want to track them)
-# article.md
+article.md
 
 # Flask
 instance/

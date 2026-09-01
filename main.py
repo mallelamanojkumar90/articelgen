@@ -85,11 +85,12 @@ def generate_article(topic, progress_callback=None):
         }
         
     except Exception as e:
+        error_message = str(e).strip() or repr(e)
         if progress_callback:
-            progress_callback("Error", f"Failed: {str(e)}")
+            progress_callback("Error", f"Failed: {error_message}")
         return {
             'status': 'error',
-            'error': str(e)
+            'error': error_message
         }
 
 # CLI interface

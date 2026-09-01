@@ -1,14 +1,12 @@
-from gevent import monkey
-monkey.patch_all()
-
 from flask import Flask, render_template, request, jsonify, Response, send_file
-from main import generate_article
 import threading
 import uuid
 import time
 import io
 import json
 import mimetypes
+import os
+from pathlib import Path
 from datetime import datetime
 
 # Initialize mimetypes for static files
@@ -18,8 +16,22 @@ mimetypes.add_type('application/javascript', '.js')
 
 app = Flask(__name__)
 
+# Keep CrewAI's local state writable when the app runs from a web worker.
+CREWAI_STORAGE_DIR = Path(__file__).resolve().parent / ".crewai"
+CREWAI_STORAGE_DIR.mkdir(exist_ok=True)
+os.environ.setdefault("CREWAI_STORAGE_DIR", str(CREWAI_STORAGE_DIR))
+os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
+os.environ.setdefault("OTEL_SDK_DISABLED", "true")
+os.environ.setdefault("CREWAI_TRACING_ENABLED", "false")
+
+# Ignore the unavailable development proxy so provider and tokenizer calls go direct.
+for proxy_var in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"):
+    if os.getenv(proxy_var, "").endswith("127.0.0.1:9"):
+        os.environ.pop(proxy_var, None)
+
 # In-memory storage for task status
 tasks = {}
+main_import_lock = threading.Lock()
 
 class TaskStatus:
     def __init__(self, task_id, topic):
@@ -45,6 +57,9 @@ def generate_article_background(task_id, topic):
     """Background thread function to generate article"""
     try:
         tasks[task_id].status = 'running'
+        # Prevent concurrent requests from observing a partially imported module.
+        with main_import_lock:
+            from main import generate_article
         
         # Create a progress callback bound to this task
         def callback(agent, status):
