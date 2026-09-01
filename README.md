@@ -1,14 +1,14 @@
-# CrewAI Article Generator
+# AI Article Generator
 
-A Flask web app and CLI workflow that uses CrewAI agents to research, write, review, and export articles as Markdown.
+A Flask web app and CLI workflow that uses configurable AI providers to research, write, review, and export articles as Markdown.
 
 ## Features
 
-- Multi-agent research, writing, and review workflow
+- Multi-stage research, writing, and review workflow
 - Responsive web UI with live progress updates over Server-Sent Events
 - CLI support through `main.py`
 - Markdown download and clipboard copy from the web UI
-- Groq, OpenRouter, and OpenAI provider support
+- Groq, OpenRouter, and OpenAI provider support through compatible APIs
 - Environment-based API key configuration
 
 ## Requirements
@@ -82,9 +82,7 @@ python main.py
 ```text
 app.py                 Flask server and API endpoints
 main.py                CrewAI workflow and CLI entry point
-agents.py              Provider-aware CrewAI agent definitions
-tasks.py               CrewAI task definitions
-publisher_agent.py     Markdown publishing helper
+main.py                Provider-aware AI workflow and CLI entry point
 templates/index.html   Web UI markup
 static/                CSS and JavaScript assets
 requirements.txt       Python dependencies
