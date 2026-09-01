@@ -6,7 +6,6 @@ import io
 import json
 import mimetypes
 import os
-from pathlib import Path
 from datetime import datetime
 
 # Initialize mimetypes for static files
@@ -15,14 +14,6 @@ mimetypes.add_type('text/css', '.css')
 mimetypes.add_type('application/javascript', '.js')
 
 app = Flask(__name__)
-
-# Keep CrewAI's local state writable when the app runs from a web worker.
-CREWAI_STORAGE_DIR = Path(__file__).resolve().parent / ".crewai"
-CREWAI_STORAGE_DIR.mkdir(exist_ok=True)
-os.environ.setdefault("CREWAI_STORAGE_DIR", str(CREWAI_STORAGE_DIR))
-os.environ.setdefault("CREWAI_DISABLE_TELEMETRY", "true")
-os.environ.setdefault("OTEL_SDK_DISABLED", "true")
-os.environ.setdefault("CREWAI_TRACING_ENABLED", "false")
 
 # Ignore the unavailable development proxy so provider and tokenizer calls go direct.
 for proxy_var in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"):
