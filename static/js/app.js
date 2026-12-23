@@ -58,11 +58,11 @@ articleForm.addEventListener('submit', async (e) => {
             body: JSON.stringify({ topic })
         });
 
+        const data = await response.json().catch(() => ({}));
         if (!response.ok) {
-            throw new Error('Failed to start generation');
+            throw new Error(data.error || 'Failed to start generation');
         }
 
-        const data = await response.json();
         currentTaskId = data.task_id;
 
         // Connect to SSE for progress updates
@@ -115,6 +115,7 @@ function connectToProgressStream(taskId) {
 
             // Show error to user
             showError('Connection lost. The article generation may still be in progress. Please refresh the page to check status.');
+            resetForm();
         }
     };
 }

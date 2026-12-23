@@ -9,11 +9,11 @@ services:
       - key: PYTHON_VERSION
         value: 3.12.0
       - key: AI_PROVIDER
-        value: groq
-      - key: GROQ_API_KEY
+        value: openrouter
+      - key: OPENROUTER_API_KEY
         sync: false
-      - key: GROQ_MODEL
-        value: openai/gpt-oss-120b
+      - key: OPENROUTER_MODEL
+        value: meta-llama/llama-3.3-70b-instruct
       - key: LLM_MAX_TOKENS
         value: "1024"
       - key: FLASK_ENV

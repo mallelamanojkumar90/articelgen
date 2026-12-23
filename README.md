@@ -61,7 +61,17 @@ OPENAI_MODEL=gpt-4o-mini
 LLM_MAX_TOKENS=2048
 ```
 
-If `AI_PROVIDER` is omitted, the app automatically chooses Groq, then OpenRouter, then OpenAI based on which key is present.
+If `AI_PROVIDER` is omitted, the app automatically chooses OpenRouter, then Groq, then OpenAI based on which key is present.
+
+Set `OPENROUTER_MODEL` in `.env` (or pass optional `provider` and `model` fields to `POST /api/generate`) to use any OpenRouter model.
+
+## API Endpoints
+
+- `GET /api/models` — Returns live OpenRouter models (`?free_only=true`, `?refresh=true`) and provider defaults
+- `POST /api/generate` — Starts article generation with `{ "topic": "...", "provider": "openrouter", "model": "..." }`
+- `GET /api/status/<task_id>` — Server-Sent Events progress stream
+- `GET /api/task/<task_id>` — Task metadata including selected `provider` and `model`
+- `GET /api/download/<task_id>` — Download generated Markdown article
 
 ## Run
 
@@ -81,7 +91,6 @@ python main.py
 
 ```text
 app.py                 Flask server and API endpoints
-main.py                CrewAI workflow and CLI entry point
 main.py                Provider-aware AI workflow and CLI entry point
 templates/index.html   Web UI markup
 static/                CSS and JavaScript assets
